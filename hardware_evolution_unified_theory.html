@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 催生新巴洛克时代 · 造物五纪元</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #FAF9F6;
+      --foreground: #1C1917;
+      --card: #FFFFFF;
+      --card-border: #ECE9E3;
+      --border: #E2DED7;
+      --primary: #B44224;
+      --primary-foreground: #FFFFFF;
+      --secondary: #F5ECE6;
+      --muted-foreground: #78716C;
+    }
+    html {
+      background-color: var(--background);
+    }
+    .serif-display {
+      font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+    }
+    .spine-btn {
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+    .dual-icon-box {
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+    .spine-btn:hover .dual-icon-box {
+      transform: translateY(-2px);
+    }
+    .hl-brand {
+      color: var(--foreground);
+      font-weight: 600;
+    }
+    .hl-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--secondary);
+      padding: 0.05rem 0.35rem;
+      border-radius: 0.25rem;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <main class="max-w-4xl mx-auto px-5 sm:px-10 py-10 sm:py-16 space-y-14 sm:space-y-20">
+
+    <!-- Editorial Masthead -->
+    <header class="space-y-5 border-b border-[var(--border)] pb-10">
+      <div class="flex items-center justify-between gap-4 text-xs tracking-widest uppercase text-[var(--muted-foreground)]">
+        <span>MONOLITH TO BAROQUE · FIVE ERAS</span>
+        <span class="font-mono">REV 07 · HISTORICAL CYCLE</span>
+      </div>
+      <h1 class="serif-display text-3xl sm:text-5xl font-semibold tracking-tight leading-tight text-[var(--foreground)]">
+        AI 催生新巴洛克时代
+      </h1>
+      <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
+        沿着五纪元历史主轴观察两大变量：<span class="text-[var(--foreground)] font-medium">生产力</span>一路单调攀升至历史新高，而<span class="text-[var(--foreground)] font-medium">单款产品服务人群</span>则从 1 对 1 贵族扩张至十亿大众后，在 AI 与桌面制造时代<span class="text-[var(--foreground)] font-medium">显著缩减回精准垂直部落</span>——完成一场高阶历史轮回。
+      </p>
+    </header>
+
+    <!-- SECTION I: SINGLE-AXIS FIVE-ERA SPINE WITH DUAL ICONS -->
+    <section class="space-y-7">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-mono tracking-widest uppercase text-[var(--primary)]">01 / HISTORICAL PROCESS</div>
+          <h2 class="serif-display text-xl sm:text-2xl font-semibold text-[var(--foreground)]">AI 催生新巴洛克时代</h2>
+        </div>
+        <button id="toggle-all-btn" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline underline-offset-4 cursor-pointer">
+          切换为五纪元文字纵览
+        </button>
+      </div>
+
+      <!-- Quiet Dual-Icon Legend -->
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-[var(--muted-foreground)] border-y border-[var(--card-border)] py-2.5">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <span class="inline-flex items-center gap-2 text-[var(--foreground)]">
+            <span class="inline-flex items-center gap-0.5"><span class="w-1 h-2.5 bg-[var(--foreground)] rounded-[1px]"></span><span class="w-1 h-2.5 bg-[var(--foreground)] rounded-[1px]"></span><span class="w-1 h-2.5 bg-[var(--foreground)] rounded-[1px]"></span><span class="w-1 h-2.5 bg-[var(--border)] rounded-[1px]"></span><span class="w-1 h-2.5 bg-[var(--border)] rounded-[1px]"></span></span>
+            <span><strong class="font-medium">左 · 生产力</strong>（1/5 → 5/5 持续攀升）</span>
+          </span>
+          <span class="inline-flex items-center gap-2 text-[var(--primary)]">
+            <span class="font-mono text-xs">1 → 3 → 6 → 9 → 3</span>
+            <span><strong class="font-medium">右 · 单品服务人群</strong>（先膨胀至十亿，再缩减回垂直部落）</span>
+          </span>
+        </div>
+        <span>点击节点切换详述</span>
+      </div>
+
+      <!-- Single Architectural Horizontal Timeline Spine -->
+      <div class="relative overflow-x-auto pb-2">
+        <div class="min-w-[740px] relative pt-2">
+          <!-- Continuous hairline mathematically centered at 8 + 92 + 14 + 7 = 121px -->
+          <div class="absolute left-10 right-10 top-[121px] h-px bg-[var(--border)]"></div>
+          <div id="spine-nodes" class="relative grid grid-cols-5 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Single Era Monograph Card (Default Focus Mode) -->
+      <div id="era-focus-panel" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-6 sm:p-8 space-y-6"></div>
+
+      <!-- All 5 Eras Vertical List (Hidden by Default) -->
+      <div id="era-all-panel" class="hidden divide-y divide-[var(--border)] border-t border-b border-[var(--border)]"></div>
+    </section>
+
+    <!-- SECTION II: 2027 SIX TRENDS WITH PROMINENT TITLES -->
+    <section class="space-y-6">
+      <div class="space-y-1 border-b border-[var(--border)] pb-4">
+        <div class="text-xs font-mono tracking-widest uppercase text-[var(--primary)]">02 / 2027 TRENDS</div>
+        <h2 class="serif-display text-xl sm:text-2xl font-semibold text-[var(--foreground)]">2027 六大消费电子趋势</h2>
+      </div>
+
+      <ol id="trends-list" class="divide-y divide-[var(--border)]"></ol>
+    </section>
+
+    <!-- SECTION III: CRITICAL QA REVIEW OF ALL ASSUMPTIONS -->
+    <section class="space-y-6">
+      <div class="space-y-1 border-b border-[var(--border)] pb-4">
+        <div class="text-xs font-mono tracking-widest uppercase text-[var(--primary)]">03 / ASSUMPTION AUDIT · Q&amp;A</div>
+        <h2 class="serif-display text-xl sm:text-2xl font-semibold text-[var(--foreground)]">对这套历史推演的 6 个硬核拷问</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          好框架必须经得起证伪。以下逐条拆解原推演中遗漏的环节、过度简化与商业边界。
+        </p>
+      </div>
+
+      <div id="qa-list" class="divide-y divide-[var(--border)] border-b border-[var(--border)]"></div>
+    </section>
+
+    <!-- Quiet Colophon -->
+    <footer class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <span>内核包豪斯（克制、精度、减法）× 形态新巴洛克（个性、触觉、定制、共创）</span>
+      <span class="font-mono">2026.12 · STRATEGY MONOGRAPH</span>
+    </footer>
+
+  </main>
+
+  <script>
+    // LEFT ICON: Productivity Engine (Continuously increasing 1 -> 2 -> 3 -> 4 -> 5)
+    function prodIconSVG(idx, active) {
+      const stroke = active ? 'var(--foreground)' : 'var(--muted-foreground)';
+      if (idx === 0) {
+        // 01 Craft Compass (Single artisan hand)
+        return `<svg viewBox="0 0 32 32" class="w-7 h-7 block" aria-hidden="true">
+          <circle cx="16" cy="7.5" r="2.3" fill="none" stroke="${stroke}" stroke-width="1.5" />
+          <line x1="14.7" y1="9.6" x2="9.5" y2="25.5" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round" />
+          <line x1="17.3" y1="9.6" x2="22.5" y2="25.5" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M 11.8 18.5 Q 16 21 20.2 18.5" fill="none" stroke="${stroke}" stroke-width="1.3" />
+        </svg>`;
+      }
+      if (idx === 1) {
+        // 02 Steam Gear
+        return `<svg viewBox="0 0 32 32" class="w-7 h-7 block" aria-hidden="true">
+          <circle cx="16" cy="16" r="5" fill="none" stroke="${stroke}" stroke-width="1.5" />
+          <circle cx="16" cy="16" r="1.8" fill="${stroke}" />
+          <path d="M16 6.5V9.5 M16 22.5V25.5 M6.5 16H9.5 M22.5 16H25.5 M9.3 9.3L11.4 11.4 M20.6 20.6L22.7 22.7 M22.7 9.3L20.6 11.4 M11.4 20.6L9.3 22.7"
+                stroke="${stroke}" stroke-width="1.6" stroke-linecap="round" />
+        </svg>`;
+      }
+      if (idx === 2) {
+        // 03 Electrification & Assembly Line
+        return `<svg viewBox="0 0 32 32" class="w-7 h-7 block" aria-hidden="true">
+          <rect x="6" y="6" width="20" height="20" rx="2.5" fill="none" stroke="${stroke}" stroke-width="1.4" />
+          <polygon points="17.5,9.5 11.5,17 15.8,17 14.5,22.5 20.5,15 16.2,15" fill="${stroke}" />
+        </svg>`;
+      }
+      if (idx === 3) {
+        // 04 Silicon Chip & Mega-Factory
+        return `<svg viewBox="0 0 32 32" class="w-7 h-7 block" aria-hidden="true">
+          <rect x="9.5" y="9.5" width="13" height="13" rx="1.8" fill="none" stroke="${stroke}" stroke-width="1.5" />
+          <rect x="13" y="13" width="6" height="6" rx="0.8" fill="${stroke}" />
+          <path d="M12.5 5.5V9.5 M16 5.5V9.5 M19.5 5.5V9.5 M12.5 22.5V26.5 M16 22.5V26.5 M19.5 22.5V26.5 M5.5 12.5H9.5 M5.5 16H9.5 M5.5 19.5H9.5 M22.5 12.5H26.5 M22.5 16H26.5 M22.5 19.5H26.5"
+                stroke="${stroke}" stroke-width="1.35" stroke-linecap="round" />
+        </svg>`;
+      }
+      // 05 AI Spark + Desktop Micro-Factory (Peak elastic productivity 5/5)
+      return `<svg viewBox="0 0 32 32" class="w-7 h-7 block" aria-hidden="true">
+        <polygon points="16,5.5 25,10.8 25,21.2 16,26.5 7,21.2 7,10.8" fill="none" stroke="${stroke}" stroke-width="1.45" stroke-linejoin="round" />
+        <path d="M16 10 L17.4 14.6 L22 16 L17.4 17.4 L16 22 L14.6 17.4 L10 16 L14.6 14.6 Z" fill="${stroke}" />
+      </svg>`;
+    }
+
+    // RIGHT ICON: Single-Product Audience Scale (1 -> 3 -> 6 -> 9 -> Contracts back to 3 bespoke tribe!)
+    function audienceIconSVG(idx, active) {
+      const ink = (active || idx === 4) ? 'var(--primary)' : 'var(--foreground)';
+      const faint = 'var(--border)';
+
+      if (idx === 0) {
+        // 01: 1 single crowned aristocrat (1-to-1)
+        return `<svg viewBox="0 0 32 32" class="w-7 h-7 block" aria-hidden="true">
+          <path d="M11 12.5 L12.5 8 L16 10.5 L19.5 8 L21 12.5 Z" fill="none" stroke="${ink}" stroke-width="1.35" stroke-linejoin="round" />
+          <circle cx="16" cy="17.5" r="3" fill="${ink}" />
+          <path d="M10.5 25.5 C10.5 22.5 13 21.2 16 21.2 C19 21.2 21.5 22.5 21.5 25.5" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linecap="round" />
+        </svg>`;
+      }
+      if (idx === 1) {
+        // 02: 3 uneven early urban units (expanding from 1 -> 3)
+        return `<svg viewBox="0 0 32 32" class="w-7 h-7 block" aria-hidden="true">
+          <rect x="6" y="14" width="6.2" height="6.2" fill="none" stroke="${ink}" stroke-width="1.35" transform="rotate(-7 9.1 17.1)" />
+          <rect x="13" y="9" width="6.6" height="6.6" fill="none" stroke="${ink}" stroke-width="1.35" transform="rotate(6 16.3 12.3)" />
+          <rect x="19.5" y="16" width="6.2" height="6.2" fill="none" stroke="${ink}" stroke-width="1.35" transform="rotate(-9 22.6 19.1)" />
+        </svg>`;
+      }
+      if (idx === 2) {
+        // 03: 6 disciplined uniform circles (Middle-class mass scale)
+        return `<svg viewBox="0 0 32 32" class="w-7 h-7 block" aria-hidden="true">
+          <circle cx="8" cy="11.5" r="2.7" fill="none" stroke="${ink}" stroke-width="1.5" />
+          <circle cx="16" cy="11.5" r="2.7" fill="none" stroke="${ink}" stroke-width="1.5" />
+          <circle cx="24" cy="11.5" r="2.7" fill="none" stroke="${ink}" stroke-width="1.5" />
+          <circle cx="8" cy="20.5" r="2.7" fill="none" stroke="${ink}" stroke-width="1.5" />
+          <circle cx="16" cy="20.5" r="2.7" fill="none" stroke="${ink}" stroke-width="1.5" />
+          <circle cx="24" cy="20.5" r="2.7" fill="none" stroke="${ink}" stroke-width="1.5" />
+        </svg>`;
+      }
+      if (idx === 3) {
+        // 04: 9 packed identical solid black slabs (Peak 1-product-for-billions uniformity)
+        const pos = [7.5, 16, 24.5];
+        let rects = '';
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            rects += `<rect x="${pos[c] - 2.3}" y="${pos[r] - 3.1}" width="4.6" height="6.2" rx="1.1" fill="${ink}" />`;
+          }
+        }
+        return `<svg viewBox="0 0 32 32" class="w-7 h-7 block" aria-hidden="true">${rects}</svg>`;
+      }
+      // 05: SIGNIFICANTLY CONTRACTED back to a tight niche tribe of 3 distinct bespoke shapes
+      // Surrounded by quiet open space -> unmistakable visual echo / historical return to 01 Baroque!
+      return `<svg viewBox="0 0 32 32" class="w-7 h-7 block" aria-hidden="true">
+        <circle cx="16" cy="16.5" r="11.5" fill="none" stroke="${faint}" stroke-width="1" stroke-dasharray="2 2.5" />
+        <polygon points="16,7.5 19.3,10.8 16,14.1 12.7,10.8" fill="${ink}" />
+        <circle cx="10.8" cy="20.8" r="2.9" fill="none" stroke="${ink}" stroke-width="1.5" />
+        <rect x="18.3" y="18" width="5.6" height="5.6" rx="1.2" fill="${ink}" />
+      </svg>`;
+    }
+
+    // 5-pip monotonically rising productivity meter (1/5 -> 2/5 -> 3/5 -> 4/5 -> 5/5)
+    function prodPipsHTML(level, active) {
+      let html = '<div class="flex items-center justify-center gap-[3px] h-3.5">';
+      for (let i = 0; i < 5; i++) {
+        const filled = i < level;
+        html += `<span class="w-[4px] h-2 rounded-[1px] ${
+          filled
+            ? (active ? 'bg-[var(--foreground)]' : 'bg-[var(--muted-foreground)]')
+            : 'bg-[var(--border)] opacity-60'
+        }"></span>`;
+      }
+      html += '</div>';
+      return html;
+    }
+
+    const ERAS = [
+      {
+        num: "01",
+        name: "巴洛克手工业",
+        period: "17–18 世纪",
+        prodLevel: 1,
+        audScale: "1人",
+        tagline: "生产力 1/5 × 单品服务 1 对 1 贵族",
+        prodSummary: "1/5 · MOQ 1（工匠单件手工雕琢）",
+        audSummary: "单品服务 1 人（< 0.1% 皇室贵族孤品）",
+        productivity: "工匠双手与行会作坊；单件耗时数月，无复制能力",
+        audience: "极少数皇室、教会与贵族赞助人，件件为单人专属孤品",
+        philosophy: "巴洛克美学——繁复雕饰、戏剧张力、以极致炫技彰显身份",
+        artifacts: "宫廷机械钟表、手工提琴、贵族定制怀表",
+        shift: "历史起点：单品极致定制，但受限于极低生产力，99.9% 普通人无权享有。"
+      },
+      {
+        num: "02",
+        name: "第一次工业革命",
+        period: "18 末–19 世纪中",
+        prodLevel: 2,
+        audScale: "10³",
+        tagline: "生产力 2/5 × 单品走向千人市民",
+        prodSummary: "2/5 · 10²–10³（蒸汽机械初期复制）",
+        audSummary: "单品服务千级早期市民（粗放仿古）",
+        productivity: "蒸汽机、机械纺织与铸铁冲压；人类首次获得机械批量复制能力",
+        audience: "早期城市市民与工业化市场，开始摆脱纯贵族垄断",
+        philosophy: "维多利亚折衷主义——用廉价机器拙劣仿造巴洛克雕花，引发“工艺美术运动”强烈反抗",
+        artifacts: "蒸汽机车、铸铁日用品、机器仿制雕花家具",
+        shift: "关键认知：此阶段尚无“消费电器”，生产力爬坡但设计陷入混乱仿古的阵痛。"
+      },
+      {
+        num: "03",
+        name: "电气革命与包豪斯",
+        period: "19 末–20 世纪中",
+        prodLevel: 3,
+        audScale: "10⁶",
+        tagline: "生产力 3/5 × 单品普及百万中产",
+        prodSummary: "3/5 · 10⁴–10⁶（电力与钢模流水线）",
+        audSummary: "单品服务百万级中产家庭（高度标准统一）",
+        productivity: "电力入户、福特流水线、冲压金属与现代塑料模具普及",
+        audience: "千万级现代中产家庭，消费电器迎来首次民主化普及",
+        philosophy: "包豪斯与迪特·拉姆斯——“形式追随功能”，用诚实克制的几何外壳包裹复杂电路",
+        artifacts: "电灯、收音机、博朗（Braun）家电、冰箱与电视机",
+        shift: "历史补位：消费电子真正诞生于此！一功能一电器，极简主义成为工业文明的最高礼仪。"
+      },
+      {
+        num: "04",
+        name: "IT 与移动互联网",
+        period: "1970s–2024",
+        prodLevel: 4,
+        audScale: "10⁹",
+        tagline: "生产力 4/5 × 单品通吃十亿大众",
+        prodSummary: "4/5 · 10⁷–10⁹（芯片摩尔定律 + 超级代工）",
+        audSummary: "单品服务十亿级全球大众（同质化顶峰）",
+        productivity: "摩尔定律、全球软件栈与珠三角十万人级超级代工厂",
+        audience: "全球数十亿同质化用户——一款标准化黑玻璃砖通吃所有人",
+        philosophy: "极致极简与硬件隐身——消除一切按键与接缝，一块触屏吞并相机、收音机与随身听",
+        artifacts: "智能手机黑玻璃砖、标准化轻薄本、封闭云端订阅设备",
+        shift: "膨胀极限：单品服务规模达到人类历史顶峰，但个性归零，用户沦为封闭生态里的被动订阅者。"
+      },
+      {
+        num: "05",
+        name: "AI 与桌面制造",
+        period: "2026–2027+",
+        prodLevel: 5,
+        audScale: "10³–10⁴",
+        tagline: "生产力 5/5 登顶 × 单品人群缩回千～万级部落",
+        prodSummary: "5/5 · 史无前例弹性产能（AI 研发 + 桌面/云厂）",
+        audSummary: "单品服务人群显著缩减（精准服务千～万级垂直部落）",
+        productivity: "大模型/Agent 研发平权 + 桌面工厂（3D/金属 CNC/UV）+ 云端柔性贴片（MOQ 1–500）",
+        audience: "单款产品不再讨好十亿人，而是精准服务数千至数万名高认同垂直部落（1% 极客二创供养 99% 同好）",
+        philosophy: "内核包豪斯（残酷减法与精度）× 形态新巴洛克（百变形态、触觉复魅、开源可二创）",
+        artifacts: "Meta Ray-Ban、Plaud、Oura、Even Realities、阅星瞳、Playdate、TRMNL、拓竹/eufyMake/NestWorks",
+        shift: "历史轮回：生产力攀至 5/5 顶峰，反而让“单款产品只服务一小群灵魂同好”重新在商业上盈利——完成向巴洛克的高阶回归。"
+      }
+    ];
+
+    const TRENDS = [
+      {
+        num: "01",
+        title: "新巴洛克",
+        subtitle: "更个人、强触觉、兼容二创的小批量回归",
+        points: [
+          "黑玻璃砖吞并万物二十年后，用户重新渴望机械阻尼、情绪剧场与专属感官体验。",
+          '案例：<span class="hl-brand">Panic Playdate</span> 凭机械摇柄累销 <span class="hl-num">7–9.5 万+ 台</span>；<span class="hl-brand">阅星瞳（XTEINK）</span> 磁吸手机背屏 <span class="hl-num">月销数十万台</span>、累计融资 <span class="hl-num">超亿元</span>、入选 2026《时代》最佳发明，并在 GitHub 衍生出复古麦金塔与像素桌宠等海量开源二创。'
+        ]
+      },
+      {
+        num: "02",
+        title: "个人工厂",
+        subtitle: "桌面制造与云端柔性贴片，打穿 0→1000 台死亡之谷",
+        points: [
+          '桌面多头 3D 打印、金属 CNC、3D 纹理 UV 与 <span class="hl-brand">嘉立创</span> 云端 SMT，把启动起订量从 <span class="hl-num">10,000 台</span> 压至 <span class="hl-num">1–500 台</span>。',
+          '案例：<span class="hl-brand">拓竹（Bambu Lab）</span> 营收 <span class="hl-num">破百亿人民币</span>；Kickstarter 纪录被桌面制造设备刷屏——<span class="hl-brand">eufyMake E1</span>（<span class="hl-num">$4,670 万</span>）、<span class="hl-brand">Snapmaker U1</span>（<span class="hl-num">$2,060 万</span>）、<span class="hl-brand">NestWorks C500</span> 金属 CNC（<span class="hl-num">$1,190 万+</span>）。'
+        ]
+      },
+      {
+        num: "03",
+        title: "模型驱动",
+        subtitle: "既反向定义新硬件形态，也重塑 0→80% 研发效率",
+        points: [
+          '向外：多模态与 Agent 炸碎单一手机形态——<span class="hl-brand">Meta Ray-Ban</span> 年销超 <span class="hl-num">700 万副</span>（营收 <span class="hl-num">$21.5 亿</span>），<span class="hl-brand">Plaud</span> 累计销量破 <span class="hl-num">100 万台</span>，<span class="hl-brand">Anthropic MHS/MCP</span> 推动硬件接口标准化。',
+          '向内：<span class="hl-brand">Vizcom</span>（<span class="hl-num">$2,700 万 B 轮</span>）、<span class="hl-brand">Quilter</span>（<span class="hl-num">$2,500 万 B 轮</span>）、<span class="hl-brand">AdamCAD</span>（<span class="hl-num">$410 万种子轮</span>）、<span class="hl-brand">KiCad MCP</span> 与 <span class="hl-brand">Claude Code</span> 把研发门槛大幅拉平。'
+        ]
+      },
+      {
+        num: "04",
+        title: "回归本质：质感和品味",
+        subtitle: "简单之事免费后，最后 20% 的硬件精度与残酷取舍浮出水面",
+        points: [
+          "软件可连夜 OTA 修复，硬件无法 OTA 修复物理定律——散热/续航/体积三角、公差阻尼、社交工学与 EMI/RF 认证成为真正分水岭。",
+          '案例：百元套壳 AI 玩具退货率高达 <span class="hl-num">30%–50%</span>；反观砍掉摄像头的 <span class="hl-brand">Even Realities</span>（获投 <span class="hl-num">$1.5 亿</span> / <span class="hl-num">$10 亿估值</span>，首日盈利）与无屏 <span class="hl-brand">Oura Ring</span>（年销 <span class="hl-num">360 万枚</span>，年营收奔向 <span class="hl-num">$20 亿</span>），皆胜在残酷取舍与微工艺质感。'
+        ]
+      },
+      {
+        num: "05",
+        title: "Storyteller",
+        subtitle: "当“造东西”平权化，信仰、愿景与生活方式成为核心溢价",
+        points: [
+          '参数全面商品化后，人们为“我想成为谁”买单——砍掉浏览器的 <span class="hl-brand">Light Phone III</span> 卖 <span class="hl-num">$799–$899</span>，无蓝光平板 <span class="hl-brand">Daylight DC-1</span> 卖 <span class="hl-num">$729–$929</span>。',
+          '商业结构警示：<span class="hl-brand">Nothing</span> 虽破 <span class="hl-num">$10 亿总营收</span>（估值 <span class="hl-num">$13 亿</span>），2026 仍受存储暴涨与手机红海挤压收缩；<span class="hl-brand">Plaud</span>（<span class="hl-num">$5.6 亿年销</span>、<span class="hl-num">1/3 来自 AI 订阅</span>、估值超 <span class="hl-num">$10 亿</span>）等轻 BOM 复利物种更能穿越周期。'
+        ]
+      },
+      {
+        num: "06",
+        title: "社区驱动",
+        subtitle: "从甲乙方买卖，跃迁为“防变砖信任协议”与分润共创网络",
+        points: [
+          '2025 年底 <span class="hl-brand">Limitless</span> 被 <span class="hl-brand">Meta</span> 收购后停售停服，彻底点燃用户对封闭黑盒的戒心，开源与可二创成为硬核信任背书。',
+          '案例：<span class="hl-brand">Pebble</span> 实现 OS 与原理图 <span class="hl-num">100% 开源</span>；<span class="hl-brand">TRMNL</span> 创作者基金月发 <span class="hl-num">$3k–$6k+</span>；<span class="hl-brand">拓竹 MakerWorld</span> 通过 BOM 配件返佣让蓝图作者赚钱；社区亦对参数诚信与开源契约零容忍。'
+        ]
+      }
+    ];
+
+    const QA_ITEMS = [
+      {
+        q: "Q1 · 为什么必须补上「电气革命（第二次工业革命）」？",
+        verdict: "原框架遗漏了消费电子的真正原点",
+        a: [
+          "第一次工业革命（蒸汽机）造的是布匹、铁轨与铸铁家具，设计界当时并未进入极简，反而陷入了用机器拙劣仿造巴洛克雕花的混乱期。",
+          "直到第二次工业革命（电力入户 + 流水线 + 现代塑料/钢模），电灯、收音机、冰箱、电视等“内置复杂电路的消费电器”才真正诞生，包豪斯与迪特·拉姆斯的极简外壳才有了用武之地。"
+        ]
+      },
+      {
+        q: "Q2 · 说“重回巴洛克”，那和前面夸 Even Realities、阅星瞳“极致克制”是否自相矛盾？",
+        verdict: "需要修正定义：反对庸俗经济决定论",
+        a: [
+          "包豪斯诞生于 1919 年，当时并非单纯被注塑钢模逼出极简，它本身包含“诚实材料、克制减法、降低认知负担”的永恒设计真理。",
+          "因此 2027 绝不是退回浮夸繁复的雕花堆砌，而是“内核包豪斯 × 形态新巴洛克”：功能与续航做包豪斯式残酷减法，形态分化、触觉质感与小批量定制回归巴洛克式自由。"
+        ]
+      },
+      {
+        q: "Q3 · 桌面 3D 打印 / 金属 CNC 真的能取代传统开模量产吗？",
+        verdict: "仅消灭 0→1000 台死亡之谷，不消灭工厂",
+        a: [
+          "桌面制造在 1–300 台验证、限量 Drop 艺术品与 Kit-First（外壳用户自己打）模式下完全跑通。",
+          "但一旦迈向万级乃至数十万级爆款（如阅星瞳月销数十万台、Plaud 破百万台），桌面设备在单件工时、表面一致性与成本上仍远不敌工业注塑与产线 CNC。"
+        ]
+      },
+      {
+        q: "Q4 · “模型驱动”意味着智能手机会被彻底消灭吗？",
+        verdict: "不会消灭，而是退居“算力与主屏底座”",
+        a: [
+          "高带宽视觉消费、复杂图文编辑与重度交易依然离不开大屏。2025–2026 跑出的几乎所有爆款新物种（Meta Ray-Ban、Plaud、Oura、阅星瞳、Bee）都与手机深度协同，而非取代手机。",
+          "创业者切忌挑战巨头做“下一代手机替代品”，真正肥沃的土壤是手机之外的“随身感官外延”与“场景专用卫星终端”。"
+        ]
+      },
+      {
+        q: "Q5 · 全民 Agent Vibecoding 与开源二创，普通消费者真的会用吗？",
+        verdict: "警惕极客幸存者偏差：本质是 1% 供养 99% 的漏斗",
+        a: [
+          "95% 的大众既不会写 Prompt 调嵌入式固件，也不会自己折腾开源刷机和 3D 打印。",
+          "开源与 Vibecoding 的商业威力在于极低成本激活 1% 顶尖极客与创作者，再通过“一键安装商店 / 现成固件包 / 一键打印”（Nothing Playground、MakerWorld、TRMNL 插件库）让 99% 大众零门槛享用。"
+        ]
+      },
+      {
+        q: "Q6 · 故事和品味真的是万能护城河吗？商业天花板在哪？",
+        verdict: "必须区分“现金牛微品牌”与“十亿美金 VC 赛道”",
+        a: [
+          "纯巴洛克工匠品牌（Love Hultén、Playdate、Light Phone）毛利极高、现金流极好，是极佳的精品生意，但很难承受传统 VC 追求百亿估值的扩张压力。",
+          "若想冲击十亿美金级体量（Oura、Plaud、Even Realities、拓竹），必须在好故事与好品味之上，叠加高频刚需 + 软件订阅或耗材/模组复利，且坚决避开重 BOM 手机红海。"
+        ]
+      }
+    ];
+
+    let activeEra = 4; // Default focus Era 05
+    let showAllEras = false;
+    let openQaIndex = 0;
+
+    function renderSpine() {
+      const container = document.getElementById('spine-nodes');
+      container.innerHTML = ERAS.map((era, idx) => {
+        const isActive = idx === activeEra && !showAllEras;
+        const isFinal = idx === 4;
+        return `
+          <button onclick="selectEra(${idx})" class="spine-btn group flex flex-col items-center text-center focus:outline-none cursor-pointer">
+            <!-- Fixed-height 92px Dual-Icon Badge (Left: 生产力 1->5 | Right: 服务人群 1->3->6->9->3) -->
+            <div class="dual-icon-box h-[92px] w-full max-w-[140px] px-1.5 rounded-lg border mb-3.5 grid grid-cols-2 items-center divide-x divide-[var(--card-border)] ${
+              isActive
+                ? 'border-[var(--primary)] bg-[var(--card)]'
+                : 'border-[var(--border)] bg-transparent group-hover:border-[var(--foreground)]'
+            }">
+              <div class="flex flex-col items-center justify-center pr-1 gap-1">
+                ${prodIconSVG(idx, isActive || isFinal)}
+                ${prodPipsHTML(era.prodLevel, isActive || isFinal)}
+                <span class="text-xs leading-none text-[var(--muted-foreground)]">生产力</span>
+              </div>
+              <div class="flex flex-col items-center justify-center pl-1 gap-1">
+                ${audienceIconSVG(idx, isActive || isFinal)}
+                <span class="text-xs leading-none font-mono h-3.5 flex items-center ${isActive || isFinal ? 'text-[var(--primary)] font-semibold' : 'text-[var(--foreground)]'}">${era.audScale}</span>
+                <span class="text-xs leading-none text-[var(--muted-foreground)]">服务人群</span>
+              </div>
+            </div>
+
+            <!-- Timeline Dot (center mathematically at 8 + 92 + 14 + 7 = 121px) -->
+            <span class="w-3.5 h-3.5 rounded-full border-2 mb-2.5 flex items-center justify-center ${
+              isActive
+                ? 'border-[var(--primary)] bg-[var(--primary)]'
+                : isFinal
+                  ? 'border-[var(--primary)] bg-[var(--background)]'
+                  : 'border-[var(--border)] bg-[var(--background)] group-hover:border-[var(--foreground)]'
+            }">
+              ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-[var(--primary-foreground)]"></span>' : ''}
+            </span>
+
+            <!-- Era Title -->
+            <span class="text-xs sm:text-sm font-semibold ${isActive ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)] group-hover:text-[var(--foreground)]'}">${era.num} · ${era.name}</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">${era.period}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFocusPanel() {
+      const era = ERAS[activeEra];
+      const panel = document.getElementById('era-focus-panel');
+      panel.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[var(--border)] pb-4">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono text-2xl sm:text-3xl font-light text-[var(--primary)]">${era.num}</span>
+            <h3 class="serif-display text-xl sm:text-2xl font-semibold text-[var(--foreground)]">${era.name}</h3>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">${era.period}</span>
+          </div>
+          <span class="text-xs sm:text-sm font-medium text-[var(--primary)]">${era.tagline}</span>
+        </div>
+
+        <!-- Dual-Icon Direct Contrast Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-5 border-b border-[var(--card-border)]">
+          <div class="flex items-center gap-3.5 px-4 py-3 rounded-md bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="shrink-0">${prodIconSVG(activeEra, true)}</div>
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                <span>生产力（持续攀升）</span>
+                ${prodPipsHTML(era.prodLevel, true)}
+              </div>
+              <div class="font-mono text-xs sm:text-sm font-semibold text-[var(--foreground)]">${era.prodSummary}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5 px-4 py-3 rounded-md bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="shrink-0">${audienceIconSVG(activeEra, true)}</div>
+            <div class="min-w-0 space-y-1">
+              <div class="text-xs text-[var(--muted-foreground)]">单款产品服务人群（先扩张，后缩减回归）</div>
+              <div class="font-mono text-xs sm:text-sm font-semibold text-[var(--primary)]">${era.audSummary}</div>
+            </div>
+          </div>
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 text-sm">
+          <div class="space-y-1">
+            <dt class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">核心生产力</dt>
+            <dd class="text-[var(--foreground)] leading-relaxed">${era.productivity}</dd>
+          </div>
+          <div class="space-y-1">
+            <dt class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">单品服务人群</dt>
+            <dd class="text-[var(--foreground)] leading-relaxed">${era.audience}</dd>
+          </div>
+          <div class="space-y-1">
+            <dt class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">设计理念</dt>
+            <dd class="text-[var(--foreground)] leading-relaxed">${era.philosophy}</dd>
+          </div>
+          <div class="space-y-1">
+            <dt class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">标志器物 / 案例</dt>
+            <dd class="text-[var(--foreground)] leading-relaxed">${era.artifacts}</dd>
+          </div>
+        </dl>
+
+        <div class="pt-4 border-t border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
+          <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)] font-medium">演进注脚：</strong>${era.shift}</p>
+          <div class="flex items-center gap-3 shrink-0 font-mono text-xs">
+            <button onclick="stepEra(-1)" class="px-2.5 py-1 border border-[var(--border)] rounded hover:border-[var(--foreground)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer disabled:opacity-30" ${activeEra === 0 ? 'disabled' : ''}>← 上一纪元</button>
+            <button onclick="stepEra(1)" class="px-2.5 py-1 border border-[var(--border)] rounded hover:border-[var(--foreground)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer disabled:opacity-30" ${activeEra === ERAS.length - 1 ? 'disabled' : ''}>下一纪元 →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllEras() {
+      const panel = document.getElementById('era-all-panel');
+      panel.innerHTML = ERAS.map((era, idx) => `
+        <div class="py-5 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start">
+          <div class="md:col-span-4 flex items-center gap-3.5">
+            <div class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--card)] grid grid-cols-2 gap-1.5 divide-x divide-[var(--card-border)] shrink-0">
+              <div class="flex flex-col items-center gap-1 pr-1.5">
+                ${prodIconSVG(idx, idx === 4)}
+                ${prodPipsHTML(era.prodLevel, idx === 4)}
+                <span class="text-xs leading-none text-[var(--muted-foreground)]">生产力</span>
+              </div>
+              <div class="flex flex-col items-center justify-center gap-1 pl-1.5">
+                ${audienceIconSVG(idx, idx === 4)}
+                <span class="text-xs leading-none font-mono text-[var(--primary)]">${era.audScale}</span>
+                <span class="text-xs leading-none text-[var(--muted-foreground)]">人群</span>
+              </div>
+            </div>
+            <div class="space-y-0.5">
+              <div class="flex items-baseline gap-2">
+                <span class="font-mono text-xs text-[var(--primary)]">${era.num}</span>
+                <span class="serif-display text-base font-semibold text-[var(--foreground)]">${era.name}</span>
+              </div>
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">${era.period}</div>
+              <div class="text-xs text-[var(--primary)] font-medium">${era.tagline}</div>
+            </div>
+          </div>
+          <ul class="md:col-span-8 space-y-1.5 text-xs sm:text-sm text-[var(--muted-foreground)] list-disc pl-4">
+            <li><span class="text-[var(--foreground)] font-medium">生产力与人群：</span>${era.prodSummary}；${era.audSummary}</li>
+            <li><span class="text-[var(--foreground)] font-medium">设计理念：</span>${era.philosophy}</li>
+            <li><span class="text-[var(--foreground)] font-medium">器物与案例：</span>${era.artifacts}</li>
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function renderTrends() {
+      const list = document.getElementById('trends-list');
+      list.innerHTML = TRENDS.map(item => `
+        <li class="py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start">
+          <div class="md:col-span-4 space-y-1.5">
+            <div class="flex items-baseline gap-2.5">
+              <span class="font-mono text-xs text-[var(--primary)] font-semibold shrink-0">${item.num}</span>
+              <h3 class="serif-display text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)] leading-snug">${item.title}</h3>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] pl-6 leading-relaxed">${item.subtitle}</p>
+          </div>
+          <ul class="md:col-span-8 space-y-2 text-xs sm:text-sm text-[var(--muted-foreground)] list-disc pl-4 leading-relaxed pt-0.5">
+            ${item.points.map(pt => `<li>${pt}</li>`).join('')}
+          </ul>
+        </li>
+      `).join('');
+    }
+
+    function renderQA() {
+      const container = document.getElementById('qa-list');
+      container.innerHTML = QA_ITEMS.map((item, idx) => {
+        const isOpen = idx === openQaIndex;
+        return `
+          <div class="py-4">
+            <button onclick="toggleQA(${idx})" class="w-full text-left flex items-start justify-between gap-4 group cursor-pointer focus:outline-none">
+              <div class="space-y-1">
+                <div class="text-sm sm:text-base font-medium text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">${item.q}</div>
+                <div class="text-xs text-[var(--primary)] font-mono">${item.verdict}</div>
+              </div>
+              <span class="font-mono text-base text-[var(--muted-foreground)] shrink-0 pt-0.5">${isOpen ? '−' : '+'}</span>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} mt-3 pl-0 sm:pl-4 border-l-0 sm:border-l border-[var(--border)]">
+              <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--muted-foreground)] list-disc pl-4 leading-relaxed">
+                ${item.a.map(line => `<li>${line}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectEra(idx) {
+      activeEra = idx;
+      if (showAllEras) {
+        showAllEras = false;
+        syncMode();
+      }
+      renderSpine();
+      renderFocusPanel();
+    }
+
+    function stepEra(delta) {
+      const next = activeEra + delta;
+      if (next >= 0 && next < ERAS.length) {
+        selectEra(next);
+      }
+    }
+
+    function syncMode() {
+      const focusEl = document.getElementById('era-focus-panel');
+      const allEl = document.getElementById('era-all-panel');
+      const btn = document.getElementById('toggle-all-btn');
+      if (showAllEras) {
+        focusEl.classList.add('hidden');
+        allEl.classList.remove('hidden');
+        btn.textContent = '返回单纪元聚焦模式';
+      } else {
+        focusEl.classList.remove('hidden');
+        allEl.classList.add('hidden');
+        btn.textContent = '切换为五纪元文字纵览';
+      }
+      renderSpine();
+    }
+
+    function toggleQA(idx) {
+      openQaIndex = openQaIndex === idx ? -1 : idx;
+      renderQA();
+    }
+
+    document.getElementById('toggle-all-btn').addEventListener('click', () => {
+      showAllEras = !showAllEras;
+      syncMode();
+    });
+
+    renderSpine();
+    renderFocusPanel();
+    renderAllEras();
+    renderTrends();
+    renderQA();
+  </script>
+</body>
+</html>
