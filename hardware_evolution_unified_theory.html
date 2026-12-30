@@ -331,6 +331,7 @@
         num: "01",
         title: "新巴洛克",
         subtitle: "更个人、强触觉、兼容二创的小批量回归",
+        image: "./assets/cases/tickey.jpg", imageAlt: "Enilinx TICKEY 彩色墨水屏挂件", imageCaption: "TICKEY · Enilinx", imagePosition: "center",
         points: [
           "黑玻璃砖吞并万物二十年后，用户重新渴望机械阻尼、情绪剧场与专属感官体验。",
           '案例：<span class="hl-brand">Panic Playdate</span> 凭机械摇柄累销 <span class="hl-num">7–9.5 万+ 台</span>。',
@@ -341,6 +342,7 @@
         num: "02",
         title: "个人工厂",
         subtitle: "桌面制造与云端柔性贴片，打穿 0→1000 台死亡之谷",
+        image: "./assets/cases/nestworks-c500.jpg", imageAlt: "NestWorks C500 桌面 CNC", imageCaption: "NestWorks C500 · 桌面 CNC", imagePosition: "60% center",
         points: [
           '桌面多头 3D 打印、金属 CNC 与云端柔性贴片协同，把硬件启动起订量从 <span class="hl-num">10,000 台</span> 压至 <span class="hl-num">1–500 台</span>，让小批量原创验证不再依赖传统大产线。',
           '案例：<span class="hl-brand">拓竹（Bambu Lab）</span> 营收 <span class="hl-num">破百亿人民币</span>，带动桌面 3D 打印走向大众消费市场。',
@@ -351,6 +353,7 @@
         num: "03",
         title: "模型驱动",
         subtitle: "既反向定义新硬件形态，也重塑 0→80% 研发效率",
+        image: "./assets/cases/plaud-note.jpg", imageAlt: "Plaud Note AI 录音卡片", imageCaption: "Plaud Note", imagePosition: "center",
         points: [
           "大模型与 Agent 同时从两端改写硬件规则：向外反向定义产品形态，松动单一手机范式；向内重塑设计与研发流程，让小团队也能以极低成本完成过去需要大型团队协同的原创硬件开发。",
           '案例：向外看，<span class="hl-brand">Plaud</span> 累计销量破 <span class="hl-num">100 万台</span>，验证场景专用 AI 终端的独立价值；<span class="hl-brand">Anthropic MHS/MCP</span> 推动硬件接口标准化，让大模型能更顺畅地调用外部设备能力。',
@@ -361,6 +364,7 @@
         num: "04",
         title: "回归本质：质感和品味",
         subtitle: "简单之事免费后，最后 20% 的硬件精度与残酷取舍浮出水面",
+        image: "./assets/cases/oura-ring.jpg", imageAlt: "Oura Ring 4 智能戒指", imageCaption: "Oura Ring 4", imagePosition: "center 42%",
         points: [
           "软件可连夜 OTA 修复，硬件无法 OTA 修复物理定律——散热/续航/体积三角、公差阻尼、社交工学与 EMI/RF 认证成为真正分水岭。",
           '案例：百元套壳 AI 玩具退货率高达 <span class="hl-num">30%–50%</span>，暴露堆概念而轻硬件打磨的高代价。',
@@ -371,6 +375,7 @@
         num: "05",
         title: "Storyteller",
         subtitle: "当“造东西”平权化，信仰、愿景与生活方式成为核心溢价",
+        image: "./assets/cases/light-phone-iii.jpg", imageAlt: "Light Phone III", imageCaption: "Light Phone III", imagePosition: "center",
         points: [
           "当硬件参数与制造能力全面商品化，用户开始为“我想成为谁”买单：产品溢价越来越取决于品牌所承载的价值观、审美与生活方式认同。",
           '案例：<span class="hl-brand">Light Phone III</span> 直接不提供浏览器和社交媒体功能，把“少看一点手机”变成购买理由（售价 <span class="hl-num">$799–$899</span>）；无蓝光平板 <span class="hl-brand">Daylight DC-1</span> 同样以数字极简主张卖到 <span class="hl-num">$729–$929</span>。',
@@ -381,6 +386,7 @@
         num: "06",
         title: "社区驱动",
         subtitle: "从甲乙方买卖，跃迁为“防变砖信任协议”与分润共创网络",
+        image: "./assets/cases/trmnl.jpg", imageAlt: "TRMNL 墨水屏信息看板", imageCaption: "TRMNL", imagePosition: "center",
         points: [
           "当封闭硬件随时可能因厂商停服而“变砖”，开源架构、可自主维护与持续可二创就不再只是极客情怀，而成为用户购买决策里的硬核信任背书。",
           '案例：<span class="hl-brand">Pebble</span> 公开了固件、开发工具和移动应用代码，2 Duo 还发布了原理图与 KiCad 工程。',
@@ -551,6 +557,13 @@
               <h3 class="serif-display text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)] leading-snug">${item.title}</h3>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] pl-6 leading-relaxed">${item.subtitle}</p>
+            ${item.image ? `
+            <figure class="pt-3 pl-6">
+              <img src="${item.image}" alt="${item.imageAlt}" width="800" height="600" loading="lazy"
+                   class="w-full aspect-[4/3] object-cover rounded-md border border-[var(--card-border)]"
+                   style="object-position: ${item.imagePosition || 'center'}" />
+              <figcaption class="mt-1.5 text-[11px] font-mono text-[var(--muted-foreground)]">${item.imageCaption}</figcaption>
+            </figure>` : ''}
           </div>
           <ul class="md:col-span-8 space-y-2 text-xs sm:text-sm text-[var(--muted-foreground)] list-disc pl-4 leading-relaxed pt-0.5">
             ${item.points.map(pt => `<li>${pt}</li>`).join('')}
